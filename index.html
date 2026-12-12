@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daorong Ye — materials science, advanced ceramics, composites and manufacturing technologies.">
+<title>Daorong Ye — Materials Research & Technology Development</title>
+<style>
+:root{
+ --paper:#f7f8f5;--white:#fff;--ink:#172b35;--muted:#64727a;--line:#d9dfda;
+ --orange:#d94b32;--teal:#527b78;--sage:#e8ede9;--blue:#dfe8ef;
+ --serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ --max:1180px;--shadow:0 18px 50px rgba(23,43,53,.07)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+a{color:inherit;text-decoration:none}a:hover{color:var(--orange)}button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(247,248,245,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{font-size:15px;font-weight:800;letter-spacing:.13em}.brand span{color:var(--orange)}
+.navlinks{display:flex;gap:24px;align-items:center;font-size:12px;font-weight:650;letter-spacing:.04em;color:#52616a}
+.navlinks a{padding:8px 0}.navtools{display:flex;gap:9px;align-items:center}
+.pillbtn,.menu-btn{border:1px solid var(--line);background:transparent;border-radius:99px;padding:9px 14px;font-size:11px;font-weight:700;cursor:pointer}
+.menu-btn{display:none}
+
+/* ── HERO (full-width, no art panel) ── */
+.hero{padding:100px 0 88px;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(82,123,120,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(82,123,120,.07) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:linear-gradient(to bottom,transparent 0%,black 20%,black 70%,transparent 100%);
+  pointer-events:none
+}
+.kicker,.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.hero-inner{position:relative;z-index:1}
+.hero-top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:60px;margin-bottom:32px}
+h1{font-size:clamp(60px,9.5vw,118px);line-height:.93;letter-spacing:-.07em;margin:20px 0 0;font-weight:760}
+h1 em{font-family:var(--serif);font-weight:400;color:var(--orange);letter-spacing:-.06em}
+.hero-right{max-width:420px;padding-bottom:8px}
+.lead{font-size:17px;line-height:1.65;color:#4d5d65;margin:0 0 24px}
+.hero-meta{display:flex;gap:16px;flex-direction:column;margin:0 0 28px;font-size:12px;color:var(--muted)}
+.hero-meta span{display:flex;align-items:center;gap:8px}.dot{width:6px;height:6px;border-radius:50%;background:var(--orange);display:inline-block}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.cta{background:var(--ink);color:white;padding:13px 19px;border-radius:3px;font-size:12px;font-weight:750;display:inline-flex;gap:12px;align-items:center}.cta:hover{background:var(--orange);color:#fff}.textlink{font-size:12px;font-weight:750;border-bottom:1px solid var(--ink);padding:13px 0}
+.hero-rule{border:0;border-top:1px solid var(--line);margin:36px 0 0}
+
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0}
+.stat{padding:0 26px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}
+.stat strong{display:block;font-size:30px;letter-spacing:-.05em}.stat span{font-size:11px;color:var(--muted);letter-spacing:.06em}
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:180px 1fr;gap:40px;margin-bottom:42px}
+.section-no{font-size:11px;color:var(--orange);letter-spacing:.14em;font-weight:800}
+h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.055em;line-height:1.05;margin:0 0 15px}
+.section-intro{max-width:700px;color:var(--muted);margin:0;font-size:15px}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px}
+.about-copy p{font-size:16px;color:#4d5d65;margin-top:0}
+.info-panel{background:var(--sage);padding:28px 30px}
+.info-panel h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 18px}
+.taglist{display:flex;flex-wrap:wrap;gap:8px}.tag{border:1px solid #c7d2cb;padding:7px 10px;font-size:11px;color:#40575a;background:rgba(255,255,255,.45)}
+.activity-list{border-top:1px solid var(--line)}.activity{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.activity time{font-size:11px;color:var(--orange);font-weight:800;letter-spacing:.1em;text-transform:uppercase}.activity p{margin:0;color:#4d5d65}
+.pub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pub{padding:24px;background:white;border:1px solid var(--line);min-height:210px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.pub:hover,.event:hover,.experience:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pub-type{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:800}
+.pub h3{font:22px/1.2 var(--serif);margin:18px 0 12px}.pub p{font-size:12px;color:var(--muted);margin:0}.pub .arrow{align-self:flex-end;color:var(--orange);font-size:20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 25px 220px}
+.filter{border:1px solid var(--line);background:transparent;padding:8px 13px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;cursor:pointer}
+.filter.active,.filter:hover{background:var(--ink);border-color:var(--ink);color:white}
+.event-group{margin:34px 0 0}.group-title{display:flex;align-items:center;gap:16px;margin-bottom:14px}.group-title h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0}.group-title:after{content:"";height:1px;background:var(--line);flex:1}
+.event-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.event-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.event{background:white;border:1px solid var(--line);padding:21px 23px;transition:.2s;position:relative}
+.event .meta{font-size:10px;color:var(--teal);font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.event h4{font-size:18px;line-height:1.25;letter-spacing:-.025em;margin:10px 0}
+.event p{font:14px/1.45 var(--serif);color:#59656a;margin:0 0 12px}
+.event small{display:block;color:var(--muted);font-size:11px}
+.event .flag{display:inline-block;background:#f9e7e2;color:#a83d2a;padding:5px 8px;font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.event.award{border-top:3px solid var(--orange)}.event.upcoming{background:var(--sage);border-style:dashed}
+.experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.experience{background:white;border:1px solid var(--line);padding:24px;transition:.2s}
+.experience .date{font-size:10px;color:var(--orange);font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.experience h3{font-size:20px;margin:10px 0 3px;letter-spacing:-.03em}
+.experience .org{font-size:12px;color:var(--teal);font-weight:700}
+.experience p{font-size:13px;color:var(--muted);margin:13px 0 0}
+.education{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.edu{padding:19px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:80px 1fr;gap:20px}
+.edu .year{font-size:11px;color:var(--orange);font-weight:800}.edu h3{font-size:16px;margin:0}.edu p{font-size:12px;color:var(--muted);margin:3px 0}
+.personal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.personal{padding:28px;background:var(--blue);font:18px/1.5 var(--serif)}
+.personal:nth-child(2){background:var(--sage)}
+.contact{background:var(--ink);color:white;padding:68px 0}
+.contact .kicker{color:#c5d8d2}.contact h2{max-width:650px;font-size:clamp(38px,5vw,64px)}
+.contact p{color:#c4ced0}.contact a{color:white;border-bottom:1px solid #8ca3a2}
+.footer{padding:22px 0;font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}
+.mobile-only{display:none}
+@media(max-width:900px){
+ .hero-top{grid-template-columns:1fr;gap:32px}
+ .hero-right{max-width:100%}
+}
+@media(max-width:850px){
+ .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--paper);padding:18px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:10px}
+ .navlinks.open{display:flex}.menu-btn{display:inline-block}.about-grid{grid-template-columns:1fr}.hero{padding:65px 0 50px}
+ .section-head{grid-template-columns:1fr;gap:10px}.filters{margin-left:0}.pub-grid{grid-template-columns:1fr 1fr}
+ .event-grid.cols-3{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .wrap{width:min(100% - 32px,var(--max))}.nav{height:66px}.navlinks{top:66px}.navtools .pillbtn{display:none}
+ .hero{padding:50px 0 42px}h1{font-size:58px}.lead{font-size:16px}
+ .stats{grid-template-columns:1fr;gap:14px}.stat{padding:0;border:0;display:flex;align-items:baseline;gap:12px}.stat strong{font-size:25px}
+ section{padding:60px 0}.pub-grid,.event-grid,.event-grid.cols-3,.experience-grid,.education,.personal-grid{grid-template-columns:1fr}
+ .activity{grid-template-columns:1fr;gap:5px}.edu{grid-template-columns:60px 1fr}
+ .footer{flex-direction:column}.section-head{margin-bottom:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap nav">
+  <a class="brand" href="#top">DAORONG <span>YE</span></a>
+  <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+   <a href="#about">ABOUT</a><a href="#activity">ACTIVITY</a><a href="#publications">PUBLICATIONS</a><a href="#presentations">PRESENTATIONS</a><a href="#experience">EXPERIENCE</a><a href="#contact">CONTACT</a>
+  </nav>
+  <div class="navtools"><a class="pillbtn" href="mailto:dollyyebham@gmail.com">LET'S CONNECT ↗</a><button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">MENU</button></div>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-inner">
+  <div class="kicker">Materials science & engineering · Birmingham, UK</div>
+  <div class="hero-top">
+   <h1>Engineering<br>materials.<br><em>Advancing</em><br>possibilities.</h1>
+   <div class="hero-right">
+    <p class="lead">I work across advanced ceramics, composite materials and manufacturing technologies — combining materials R&D, process development and technology translation to explore high-performance solutions.</p>
+    <div class="hero-meta">
+     <span><i class="dot"></i> PhD thesis submitted · University of Birmingham</span>
+     <span>Open to research & industrial collaboration</span>
+    </div>
+    <div class="actions">
+     <a class="cta" href="#publications">EXPLORE MY WORK <span>↘</span></a>
+     <a class="textlink" href="mailto:dollyyebham@gmail.com">GET IN TOUCH ↗</a>
+    </div>
+   </div>
+  </div>
+  <hr class="hero-rule">
+ </div>
+</section>
+<div class="wrap stats">
+ <div class="stat"><strong>3</strong><span>BESPOKE AM PLATFORMS COMMISSIONED</span></div>
+ <div class="stat"><strong>3</strong><span>INDUSTRIAL DEVELOPMENT PARTNERS</span></div>
+ <div class="stat"><strong>3</strong><span>INTERNS TRAINED AND MENTORED</span></div>
+</div>
+
+<section id="about">
+ <div class="wrap">
+  <div class="section-head"><div class="section-no">01 / PROFILE</div><div><h2>Research grounded<br>in making.</h2><p class="section-intro">Materials research, scientific inquiry and technology translation — from material behaviour to manufacturing routes and future applications.</p></div></div>
+  <div class="about-grid">
+   <div class="about-copy">
+    <p>I am a materials researcher at the University of Birmingham, where my doctoral research has focused on the development of material systems, additive and conventional manufacturing technologies for high-temperature continuous fibre-reinforced ceramic matrix composites (CMCs) for demanding applications.</p>
+    <p>My work combines materials science R&D, manufacturing and technology development to investigate complex systems, generate evidence and identify practical routes towards industrial impact.</p>
+    <p>Previously, I graduated with First-Class Honours in MEng Materials Science and Engineering from the University of Birmingham, following one year of studying Medicine at the same institution.</p>
+   </div>
+   <aside class="info-panel">
+    <h3>Research & technical interests</h3>
+    <div class="taglist">
+     <span class="tag">Advanced ceramics</span><span class="tag">Ceramic matrix composites</span><span class="tag">Continuous fibre reinforcement</span><span class="tag">Additive manufacturing</span><span class="tag">Materials formulation</span><span class="tag">Interfacial science</span><span class="tag">High-temperature materials</span><span class="tag">Composite processing</span><span class="tag">Technology development</span>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="activity">
+ <div class="wrap">
+  <div class="section-head"><div class="section-no">02 / UPDATES</div><div><h2>Recent activities</h2><p class="section-intro">Selected milestones, recognition and engagement with the advanced ceramics and additive manufacturing communities.</p></div></div>
+  <div class="activity-list">
+   <div class="activity"><time>July 2026</time><p>Won first place in Product Innovation at the <a href="https://micg.org.uk/winners-announced-in-alan-mclelland-poster-competition/">Alan McLelland Poster Competition</a>, hosted during the Advanced Ceramics Show, NEC, Birmingham.</p></div>
+   <div class="activity"><time>June 2026</time><p>Received travel grant support from <a href="https://www.dkg.de/en">DKG</a>, <a href="https://3dceram.com/">3DCeram</a> and the <a href="https://www.jecstrust.org/">JECS Trust</a>.</p></div>
+   <div class="activity"><time>April 2025</time><p>Chaired the Hybrid and Emerging Technologies symposium at the <a href="https://ecers.org/">European Ceramic Society Additive Manufacturing Forum</a> in Toulouse, France.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="publications">
+ <div class="wrap">
+  <div class="section-head"><div class="section-no">03 / SELECTED WORK</div><div><h2>Publications &<br>technical features.</h2><p class="section-intro">Peer-reviewed research and industry-facing communication on ceramic additive manufacturing and composite technologies.</p></div></div>
+  <div class="pub-grid">
+   <a class="pub" href="https://doi.org/10.1038/s44334-026-00090-z" target="_blank" rel="noopener"><div><div class="pub-type">2026 · Research article</div><h3>Three-dimensional printing of continuous carbon fibre reinforced silicon carbide ceramic matrix composites</h3><p>Daorong Ye and Jon Binner · npj Advanced Manufacturing</p></div><span class="arrow">↗</span></a>
+   <a class="pub" href="https://www.iom3.org/resource/adding-to-the-mix.html" target="_blank" rel="noopener"><div><div class="pub-type">2026 · Industry feature</div><h3>Adding to the mix</h3><p>Jon Binner and Dolly Ye · Materials World, IOM3</p></div><span class="arrow">↗</span></a>
+   <a class="pub" href="https://doi.org/10.1016/j.jmst.2022.06.039" target="_blank" rel="noopener"><div><div class="pub-type">2023 · Review article</div><h3>A review on additive manufacturing of ceramic matrix composites</h3><p>Jinxing Sun, Daorong Ye, Ji Zou, et al. · Journal of Materials Science & Technology, 138, 1–16</p></div><span class="arrow">↗</span></a>
+  </div>
+ </div>
+</section>
+
+<section id="presentations">
+ <div class="wrap">
+  <div class="section-head"><div class="section-no">04 / SCIENTIFIC COMMUNICATION</div><div><h2>Research, innovation<br>& impact.</h2><p class="section-intro">Presenting research, sharing technological advances and engaging with international academic and industrial communities.</p></div></div>
+  <div class="filters" role="group" aria-label="Filter conference presentations">
+   <button class="filter active" data-filter="all">All events</button><button class="filter" data-filter="invited">Invited speaking</button><button class="filter" data-filter="oral">Oral presentations</button><button class="filter" data-filter="poster">Poster presentations</button><button class="filter" data-filter="upcoming">Upcoming</button>
+  </div>
+  <div class="event-group" data-group="invited"><div class="group-title"><h3>Invited speaking</h3></div><div class="event-grid">
+   <article class="event"><div class="meta">2022 · Bristol · National Composites Centre (NCC), UK</div><h4>Composite Technology Forum for UK Defence</h4><p>"Additive Manufacturing of Fibre Reinforced Ceramic Matrix Composites"</p><small>Invited talk</small></article>
+   <article class="event"><div class="meta">2025 · Ansty · Manufacturing Technology Centre (MTC), UK</div><h4>1 Day Research Meeting on Advanced Ceramics (1DRAC)</h4><p>"Fused Deposition Modelling of Continuous Carbon Fibre Reinforced Silicon Carbide"</p><small>Invited talk</small></article>
+  </div></div>
+  <div class="event-group" data-group="oral"><div class="group-title"><h3>Oral presentations</h3></div><div class="event-grid cols-3">
+   <article class="event"><div class="meta">2026 · Freiburg, Germany</div><h4>2nd Ceramic AM Summit</h4><p>"3D Printing of Continuous Carbon Fibre Reinforced Silicon Carbide Ceramic Matrix Composites"</p><small>Oral presentation</small></article>
+   <article class="event"><div class="meta">2023 · Jeju, Korea</div><h4>11th International Conference on High Temperature Ceramic Matrix Composites (HTCMC11)</h4><p>"Fused Deposition Modelling of Fibre Reinforced SiC Ceramic Matrix Composites"</p><small>Oral presentation</small></article>
+   <article class="event"><span class="flag">Co-authored abstract</span><div class="meta">2023 · Daytona Beach, Florida, USA</div><h4>47th International Conference & Exposition on Advanced Ceramics and Composites (ICACC)</h4><p>"Fused Deposition Modelling of Fibre Reinforced Ceramic Matrix Composites"</p><small>Daorong Ye and Jon Binner · Accepted oral abstract</small></article>
+  </div></div>
+  <div class="event-group" data-group="poster"><div class="group-title"><h3>Poster presentations</h3></div><div class="event-grid cols-3">
+   <article class="event award"><span class="flag">1st Prize · Product Innovation</span><div class="meta">2026 · Birmingham, UK</div><h4>Advanced Ceramics Show & Alan McLelland Poster Competition</h4><p>"3D Printing of Continuous Carbon Fibre Reinforced Silicon Carbide Ceramic Matrix Composites"</p><small>Daorong Ye and Jon Binner · Poster presentation</small></article>
+   <article class="event"><div class="meta">2025 · Toulouse, France</div><h4>Young Ceramists Additive Manufacturing Forum (yCAM 2025)</h4><p>"Fused Deposition Modelling of Carbon Fibre Reinforced Ceramic Matrix Composites"</p><small>Poster presentation</small></article>
+   <article class="event"><div class="meta">2022 · Barcelona, Spain</div><h4>Young Ceramists Additive Manufacturing Forum (yCAM 2022)</h4><p>"Fused Deposition Melting of Fibre Reinforced Ceramic Matrix Composites"</p><small>Poster presentation</small></article>
+   <article class="event"><div class="meta">2022 · Kraków, Poland</div><h4>17th European Ceramic Society Conference (ECerS)</h4><p>"Additive Manufacturing of Fibre Reinforced Ceramic Matrix Composites"</p><small>Poster presentation</small></article>
+  </div></div>
+  <div class="event-group" data-group="upcoming"><div class="group-title"><h3>Upcoming</h3></div><div class="event-grid">
+   <article class="event upcoming"><span class="flag">Planned · Spotlight oral presentation</span><div class="meta">2027 · Detroit, Michigan, USA</div><h4>RAPID + TCT 2027</h4><p>"3D Printing of Continuous Fibre Reinforced Ceramic Matrix Composites"</p><small>Daorong Ye and Jon Binner · 12–15 April 2027</small></article>
+  </div></div>
+ </div>
+</section>
+
+<section id="experience">
+ <div class="wrap">
+  <div class="section-head"><div class="section-no">05 / CURRICULUM VITAE</div><div><h2>Research experience<br>& education.</h2><p class="section-intro">Research roles spanning advanced ceramics, multiphysics simulation and electrochemical energy storage.</p></div></div>
+  <h3 class="eyebrow">Research experience</h3>
+  <div class="experience-grid">
+   <article class="experience"><div class="date">2021–2026</div><h3>PhD Researcher</h3><div class="org">University of Birmingham · Advanced Ceramics Group</div><p>Developing material systems, interfacial materials, and manufacturing technology frameworks for ceramics and ceramic matrix composites (CMCs).</p></article>
+   <article class="experience"><div class="date">September–November 2020</div><h3>Multiphysics Simulation Researcher</h3><div class="org">University of Birmingham · Advanced Ceramics Group</div><p>Evaluated fibre–matrix interfacial parameters in ultra-high temperature CMCs and used finite element modelling to support impact failure analysis. Developed numerical simulation models to support material selection, design of experiments and cost control for senior ceramic scientists.</p></article>
+   <article class="experience"><div class="date">September–December 2019</div><h3>Battery Development Researcher</h3><div class="org">Birmingham Energy Materials Group</div><p>Produced lithium-ion batteries, designed battery formation and cycling protocols, performed electrochemical analysis and investigated performance anomalies within an interdisciplinary research team.</p></article>
+  </div>
+  <h3 class="eyebrow" style="margin-top:52px">Education · background</h3>
+  <div class="education">
+   <div class="edu"><div class="year">2021</div><div><h3>PhD</h3><p>University of Birmingham · 2021–2026</p></div></div>
+   <div class="edu"><div class="year">2017</div><div><h3>MEng, Materials Science and Engineering · First-Class Honours</h3><p>University of Birmingham · 2017–2021</p></div></div>
+   <div class="edu"><div class="year">2016</div><div><h3>Medicine, MBChB</h3><p>University of Birmingham · 2016–2017</p></div></div>
+   <div class="edu"><div class="year">2014</div><div><h3>A-levels</h3><p>Ruthin School · 2014–2016</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="personal">
+ <div class="wrap">
+  <div class="section-head"><div class="section-no">06 / PERSONAL PROFILE</div><div><h2>Beyond the laboratory.</h2><p class="section-intro">A few interests and experiences that have shaped my outlook beyond materials research.</p></div></div>
+  <div class="personal-grid">
+   <div class="personal">Environmental conservation is one of my key causes. My interest in research began in autumn 2012, when I worked as an intern at the Beijing Forest Ecosystem Station (BJF, CERN), analysing root-zone water storage alongside botanists.</div>
+   <div class="personal">I am a team member of Edgbaston Hockey Club's Ladies 5s and enjoy fencing in my spare time.</div>
+  </div>
+ </div>
+</section>
+<div class="contact" id="contact">
+ <div class="wrap">
+  <div class="kicker">Contact / collaboration</div><h2>I would love the opportunity to work with you.</h2>
+  <p>For research opportunities, technical discussions or potential collaborations, please get in touch.</p>
+  <p><a href="mailto:dollyyebham@gmail.com">dollyyebham@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+ </div>
+</div>
+</main>
+<footer class="wrap footer"><span>© 2026 Daorong Ye</span><span>Materials innovation · curiosity-driven & evidence-led research · strategic impact</span><a href="#top">BACK TO TOP ↑</a></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const filters=[...document.querySelectorAll('.filter')];
+const groups=[...document.querySelectorAll('.event-group')];
+filters.forEach(btn=>btn.addEventListener('click',()=>{
+ filters.forEach(b=>b.classList.toggle('active',b===btn));
+ const f=btn.dataset.filter;
+ groups.forEach(g=>g.hidden=!(f==='all'||g.dataset.group===f));
+}));
+</script>
+</body>
+</html>
